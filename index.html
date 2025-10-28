@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 <title>دليل الروابط للقادة</title>
 <style>
   :root{
@@ -14,12 +14,12 @@
     --accent-2:#6ee7b7;
     --glass: rgba(255,255,255,0.03);
     --radius:14px;
-    --btn-size:140px;
-    --gap:18px;
+    --btn-size:120px;
+    --gap:14px;
   }
 
   *{box-sizing:border-box}
-  html,body{height:100%}
+  html,body{height:100%;}
   body{
     margin:0;
     font-family: Inter, "Tajawal", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
@@ -29,59 +29,92 @@
     color:#e6eef6;
     -webkit-font-smoothing:antialiased;
     -moz-osx-font-smoothing:grayscale;
-    padding:30px;
-    display:flex;
-    justify-content:center;
+    padding:0;
     min-height:100vh;
   }
-  .wrap{width:100%;max-width:1100px;}
+  .wrap{width:100%;max-width:1100px;padding:18px 10px 0 10px;margin:0 auto;}
 
-  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
-  header .title{display:flex;flex-direction:column}
-  h1{margin:0;font-size:22px;letter-spacing:0.2px;color:var(--accent);}
+  header{display:flex;flex-direction:column;align-items:stretch;margin-bottom:16px;gap:10px;}
+  header .title{display:flex;flex-direction:column;align-items:flex-start;}
+  h1{margin:0;font-size:21px;letter-spacing:0.2px;color:var(--accent);}
   .user-title{
-    font-size: 22px;
+    font-size: 18px;
     font-weight: bold;
     color: var(--accent-2);
     margin-bottom: 2px;
     margin-top: 10px;
     letter-spacing: 0.5px;
     text-shadow: 0 2px 10px #3b82f680;
+    word-break:break-all;
+    direction: auto;
   }
-  p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
-
-  .controls{display:flex;gap:10px;align-items:center}
-  .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:12px;cursor:pointer;color:inherit;font-weight:600;transition:.15s;}
-  .btn.strong{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04233b;box-shadow:0 8px 24px rgba(59,130,246,0.14)}
-  .btn:hover,.a-btn:hover{filter:brightness(1.08);background:var(--glass);}
-
-  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));border-radius:20px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
-  .footer-note{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:12px}
+  p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .controls{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:8px;
+    align-items:center;
+    justify-content:flex-start;
+  }
+  .btn{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.04);
+    padding:7px 12px;
+    border-radius:12px;
+    cursor:pointer;
+    color:inherit;
+    font-weight:600;
+    font-size:15px;
+    transition:.15s;
+    min-width:44px;
+    min-height:36px;
+    display:inline-block;
+  }
+  .btn.strong{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#04233b;
+    box-shadow:0 8px 24px rgba(59,130,246,0.14)
+  }
+  .btn.logout{
+    background: #2b3240;
+    color: #f87171;
+    border:1.5px solid #f87171;
+    margin-inline-start:auto;
+  }
+  .btn:hover,.a-btn:hover{filter:brightness(1.08);}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));
+    border-radius:18px;
+    padding:13px;
+    border:1px solid rgba(255,255,255,0.03);
+    box-shadow:0 2px 13px rgba(2,6,23,0.25);
+  }
+  .footer-note{display:flex;flex-direction:column;align-items:flex-start;color:var(--muted);font-size:12px;margin-top:12px;gap:3px}
 
   .grid{
     display:grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--btn-size), 1fr));
     gap:var(--gap);
-    justify-items:end;
+    justify-items:stretch;
     align-items:start;
-    padding:6px;
+    padding:6px 0;
   }
-
   .tile{
     width:100%;
-    max-width:320px;
+    max-width:350px;
     background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));
-    border-radius:14px;
-    padding:14px;
+    border-radius:13px;
+    padding:11px;
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:12px;
+    gap:9px;
     border:1px solid rgba(255,255,255,0.03);
-    transition:transform .18s ease, box-shadow .18s ease;
+    transition:transform .16s, box-shadow .16s;
+    min-width:0;
   }
-  .tile:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(2,6,23,0.6)}
-
+  .tile:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(2,6,23,0.55);}
   .face{
     width:var(--btn-size);
     height:var(--btn-size);
@@ -89,52 +122,48 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    font-size:40px;
+    font-size:34px;
     background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
     border:1px solid rgba(255,255,255,0.03);
     overflow:hidden;
     position:relative;
-    transition:box-shadow .18s, transform .18s;
+    transition:box-shadow .16s, transform .16s;
+    min-width:44px;min-height:44px;
   }
   .face img{width:100%;height:100%;object-fit:cover}
-  .face:hover{transform:scale(1.04);box-shadow:0 10px 30px rgba(59,130,246,0.08)}
-
-  .label{width:100%;text-align:right}
+  .face:hover{transform:scale(1.04);box-shadow:0 5px 15px rgba(59,130,246,0.08);}
+  .label{width:100%;text-align:right;}
   .label h3{
     margin:0;
-    font-size:15px;
+    font-size:14px;
     white-space: normal;
-    overflow-wrap: break-word;
-    text-overflow: unset;
-    word-break: break-all;
+    word-break:break-all;
     line-height:1.6;
     color:#e6eef6;
   }
-  .label p{margin:4px 0 0;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis}
-
+  .label p{margin:3px 0 0;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;}
   .actions{
     width:100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
     justify-items: center;
     align-items: center;
-    margin-top: 4px;
+    margin-top: 2px;
   }
   .a-btn{
     background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
     border:1px solid rgba(255,255,255,0.03);
-    padding:8px 10px;
-    border-radius:10px;
+    padding:6px 8px;
+    border-radius:9px;
     color:var(--muted);
     font-weight:700;
     cursor:pointer;
     transition: transform .14s, box-shadow .14s;
     width:100%;
-    font-size:14px;
+    font-size:13px;
   }
-  .a-btn:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(2,6,23,0.45);color:#eaf6ff}
-
+  .a-btn:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(2,6,23,0.45);color:#eaf6ff}
   .main-cta{
     width:100%;
     display:flex;
@@ -145,52 +174,87 @@
   }
   .cta-btn{
     width:100%;
-    padding:18px;
+    padding:15px;
     border-radius:12px;
     border:none;
     background:linear-gradient(90deg,var(--accent),var(--accent-2));
     color:#04233b;
     font-weight:800;
-    font-size:16px;
+    font-size:15px;
     cursor:pointer;
-    box-shadow:0 8px 30px rgba(59,130,246,0.16);
-    transition:transform .16s ease, box-shadow .16s ease;
+    box-shadow:0 8px 22px rgba(59,130,246,0.13);
+    transition:transform .13s, box-shadow .13s;
   }
-  .cta-btn:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 48px rgba(59,130,246,0.22)}
-
+  .cta-btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 8px 28px rgba(59,130,246,0.16);}
   .modal-back{
-    position:fixed;inset:0;background:rgba(2,6,23,0.55);display:none;align-items:center;justify-content:center;z-index:60;
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    padding:20px;
+    position:fixed;inset:0;background:rgba(2,6,23,0.57);display:none;align-items:center;justify-content:center;z-index:60;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    padding:10px;
   }
   .modal{
-    width:100%;max-width:720px;background:linear-gradient(180deg, rgba(6,12,22,0.9), rgba(8,16,28,0.9));
-    border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.04);color:inherit;
-    box-shadow:0 18px 60px rgba(2,6,23,0.7);
-    animation:modalIn .22s ease;
+    width:100%;max-width:420px;
+    background:linear-gradient(180deg, rgba(6,12,22,0.96), rgba(8,16,28,0.94));
+    border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.04);color:inherit;
+    box-shadow:0 10px 42px rgba(2,6,23,0.70);
+    animation:modalIn .20s ease;
+    margin:0 auto;
   }
   @keyframes modalIn{from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:none}}
-
-  .form-row{display:flex;gap:10px;margin-bottom:10px;align-items:center}
-  label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
-  input[type="text"], select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-
+  .form-row{display:flex;gap:9px;margin-bottom:8px;align-items:center}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+  input[type="text"], input[type="password"], select{
+    width:100%;
+    padding:9px;
+    border-radius:9px;
+    border:1px solid rgba(255,255,255,0.06);
+    background:transparent;
+    color:inherit;
+    font-size:15px;
+  }
   .icon-picker{
-    width:420px;max-width:94vw;background:rgba(7,17,39,0.85);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.06);
-    max-height:78vh;overflow:auto;
+    width:330px;max-width:98vw;background:rgba(7,17,39,0.92);border-radius:12px;padding:10px;border:1px solid rgba(255,255,255,0.06);
+    max-height:70vh;overflow:auto;
   }
   .icon-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px;margin-top:8px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:7px;margin-top:7px;
   }
-  .icon-tile{font-size:26px;padding:10px;border-radius:8px;text-align:center;cursor:pointer;transition:background .12s,transform .12s}
-  .icon-tile:hover{background:rgba(255,255,255,0.04);transform:scale(1.08)}
-
-  @media (max-width:720px){
-    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));justify-items:center}
-    .actions{gap:6px}
-    .cta-btn{padding:14px}
-    .user-title{font-size: 18px;}
+  .icon-tile{font-size:24px;padding:7px;border-radius:7px;text-align:center;cursor:pointer;transition:background .10s,transform .10s}
+  .icon-tile:hover{background:rgba(255,255,255,0.07);transform:scale(1.09)}
+  .login-mode-btns{
+    display:flex;
+    gap:8px;
+    margin-bottom:10px;
+    justify-content:center;
+  }
+  .login-mode-btn{
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#04233b;
+    font-weight:700;
+    border:none;
+    border-radius:9px;
+    padding:7px 16px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.13s;
+    box-shadow:0 1px 9px rgba(59,130,246,0.13)
+  }
+  .login-mode-btn.selected{
+    background:#fff;
+    color:var(--accent);
+    border:2px solid var(--accent-2);
+    box-shadow:0 1px 16px rgba(59,130,246,0.18)
+  }
+  @media (max-width:600px){
+    .wrap{padding:7px 0 0 0;}
+    .card{padding:6px;}
+    .footer-note{font-size:11px;}
+    .face{font-size:26px;}
+    h1{font-size:17px;}
+    .user-title{font-size:15px;}
+    .btn,.a-btn{font-size:13px;}
+    .tile{padding:7px;}
+    .modal{padding:8px;}
   }
 </style>
 </head>
@@ -203,40 +267,46 @@
         <p class="lead">دليلك الذكي لأهم الروابط — صمم قائمتك وشاركها بسهولة</p>
       </div>
       <div class="controls" role="toolbar">
-        <button class="btn" id="changeUserBtn">👤 تغيير الاسم</button>
-        <button class="btn" id="importBtn">📂 استيراد JSON</button>
-        <button class="btn" id="exportBtn">💾 تصدير JSON</button>
+        <button class="btn" id="changeUserBtn">تبديل الحساب</button>
+        <button class="btn logout" id="logoutBtn" style="display:none;">تسجيل خروج</button>
+        <button class="btn" id="importBtn">📂 استيراد</button>
+        <button class="btn" id="exportBtn">💾 تصدير</button>
         <button class="btn strong" id="addBtn">+ إضافة زر</button>
       </div>
     </header>
-
     <section class="card">
       <div id="grid" class="grid" aria-live="polite"></div>
       <div class="footer-note">
         <div>اسحب لإعادة الترتيب · اضغط على الزر لفتحه</div>
-        <div class="muted">يُحفظ محليًا لكل مستخدم على جهازك</div>
+        <div class="muted">يُحفظ محليًا لكل مستخدم (الاسم + كلمة السر)</div>
       </div>
     </section>
   </div>
-
-  <!-- اسم المستخدم (modal) -->
+  <!-- نافذة تسجيل الدخول/إنشاء حساب -->
   <div class="modal-back" id="userModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="userTitleModal">
-      <h2 id="userTitleModal">أدخل اسمك للمتابعة</h2>
-      <div style="margin-top:10px">
+      <h2 id="userTitleModal">اختر وضع الدخول</h2>
+      <div class="login-mode-btns" id="loginModeBtns">
+        <button class="login-mode-btn selected" id="loginBtn">تسجيل الدخول</button>
+        <button class="login-mode-btn" id="createBtn">إنشاء حساب جديد</button>
+      </div>
+      <div id="userFormWrap">
         <div class="form-row" style="flex-direction:column">
-          <label for="userInput">اسمك (سيظهر كعنوان فرعي ويحفظ بياناتك)</label>
+          <label for="userInput">اسم المستخدم</label>
           <input id="userInput" type="text" placeholder="مثال: القائد محمد" autocomplete="off">
+        </div>
+        <div class="form-row" style="flex-direction:column">
+          <label for="passwordInput">كلمة المرور</label>
+          <input id="passwordInput" type="password" placeholder="اختر كلمة مرور قوية" autocomplete="off">
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
           <button class="btn" id="cancelUserModal" style="display:none">إلغاء</button>
-          <button class="btn strong" id="saveUserModal">حفظ</button>
+          <button class="btn strong" id="saveUserModal">متابعة</button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- باقي المودالات كما هي (بدون تغيير) -->
+  <!-- باقي المودالات كما هي ... -->
   <div class="modal-back" id="formModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
       <h2 id="formTitle">أضف / عدّل زر</h2>
@@ -257,7 +327,7 @@
               <option value="image">صورة (رابط)</option>
             </select>
           </div>
-          <div style="width:150px">
+          <div style="width:120px">
             <label>&nbsp;</label>
             <button class="btn" id="openIconPickerBtn" style="width:100%;">اختيار رمز</button>
           </div>
@@ -307,50 +377,167 @@
   </div>
   <input id="fileInput" type="file" accept="application/json" style="display:none" />
 <script>
-/* اسم المستخدم */
-let currentUser = localStorage.getItem("LINK_GUIDE_USERNAME") || null;
+/* ----------- اسم المستخدم + كلمة السر وواجهة تسجيل/دخول ----------- */
+let currentUser = null;
+let currentPassword = null;
 const userTitle = document.getElementById('userTitle');
 const userModal = document.getElementById('userModal');
 const userInput = document.getElementById('userInput');
+const passwordInput = document.getElementById('passwordInput');
 const saveUserModalBtn = document.getElementById('saveUserModal');
 const cancelUserModalBtn = document.getElementById('cancelUserModal');
 const changeUserBtn = document.getElementById('changeUserBtn');
+const loginBtn = document.getElementById('loginBtn');
+const createBtn = document.getElementById('createBtn');
+const loginModeBtns = document.getElementById('loginModeBtns');
+const userFormWrap = document.getElementById('userFormWrap');
+const logoutBtn = document.getElementById('logoutBtn');
 
+let loginMode = "login"; // "login" or "create"
+
+function getUserStorageKey(name, password){
+  return 'LINK_GUIDE_USERDATA_V3_' + btoa(encodeURIComponent(name.trim()+"::"+password.trim()));
+}
+function getUsersList(){
+  try {
+    return JSON.parse(localStorage.getItem("LINK_GUIDE_USERS_LIST_V3") || "[]");
+  } catch { return []; }
+}
+function saveUsersList(usersArr){
+  localStorage.setItem("LINK_GUIDE_USERS_LIST_V3", JSON.stringify(usersArr));
+}
+function saveUserData(name, password){
+  localStorage.setItem("LINK_GUIDE_USER_V3", JSON.stringify({ name, password }));
+}
+function getSavedUser() {
+  try {
+    const userRaw = localStorage.getItem("LINK_GUIDE_USER_V3");
+    if (!userRaw) return null;
+    const obj = JSON.parse(userRaw);
+    if (obj && obj.name && obj.password) return obj;
+    return null;
+  } catch { return null; }
+}
 function showUserModal(firstTime){
   userModal.style.display = 'flex';
   if(firstTime) cancelUserModalBtn.style.display = 'none';
   else cancelUserModalBtn.style.display = 'inline-block';
   userInput.value = currentUser || '';
+  passwordInput.value = currentPassword || '';
+  setLoginMode("login");
   setTimeout(()=>userInput.focus(), 100);
 }
+function setLoginMode(mode){
+  loginMode = mode;
+  if(mode === "login"){
+    loginBtn.classList.add("selected");
+    createBtn.classList.remove("selected");
+    userInput.value = "";
+    passwordInput.value = "";
+    userInput.placeholder = "اسم المستخدم";
+    passwordInput.placeholder = "كلمة المرور";
+  }else{
+    createBtn.classList.add("selected");
+    loginBtn.classList.remove("selected");
+    userInput.value = "";
+    passwordInput.value = "";
+    userInput.placeholder = "اختر اسم مستخدم جديد";
+    passwordInput.placeholder = "اختر كلمة مرور قوية";
+  }
+}
+loginBtn.onclick = ()=>setLoginMode("login");
+createBtn.onclick = ()=>setLoginMode("create");
+
 function saveUserName(){
   const name = userInput.value.trim();
-  if(!name){ alert("يرجى كتابة اسمك."); userInput.focus(); return; }
-  currentUser = name;
-  localStorage.setItem("LINK_GUIDE_USERNAME", name);
-  userTitle.textContent = "👤 المستخدم: " + name;
-  userTitle.style.display = 'block';
-  userModal.style.display = 'none';
-  loadUserState();
+  const password = passwordInput.value.trim();
+  if(!name){ alert("يرجى كتابة اسم المستخدم."); userInput.focus(); return; }
+  if(!password || password.length < 4){ alert("يرجى كتابة كلمة مرور قوية (٤ أحرف أو أكثر)."); passwordInput.focus(); return; }
+  let usersArr = getUsersList();
+  const storageKey = getUserStorageKey(name, password);
+
+  if(loginMode==="login"){
+    // البحث عن المستخدم
+    if(!usersArr.find(u=>u.name===name && u.password===password)){
+      alert("لا يوجد حساب بهذا الاسم وكلمة المرور. يمكنك إنشاء حساب جديد.");
+      return;
+    }
+    const userData = localStorage.getItem(storageKey);
+    if(!userData){
+      alert("لا توجد بيانات محفوظة لهذا الحساب.");
+      return;
+    }
+    currentUser = name;
+    currentPassword = password;
+    saveUserData(currentUser, currentPassword);
+    showUserNameOnUI();
+    userModal.style.display = 'none';
+    loadUserState();
+  }else{ // إنشاء حساب جديد
+    if(usersArr.find(u=>u.name===name && u.password===password)){
+      alert("هذا الحساب موجود بالفعل. يمكنك تسجيل الدخول.");
+      return;
+    }
+    usersArr.push({ name, password });
+    saveUsersList(usersArr);
+    // حفظ بيانات فارغة
+    localStorage.setItem(storageKey, JSON.stringify(getDefaultLinks()));
+    currentUser = name;
+    currentPassword = password;
+    saveUserData(currentUser, currentPassword);
+    showUserNameOnUI();
+    userModal.style.display = 'none';
+    loadUserState();
+  }
 }
 function checkUser(){
-  if(!currentUser){
+  const userObj = getSavedUser();
+  if(!userObj){
     showUserModal(true);
+    logoutBtn.style.display = 'none';
   }else{
-    userTitle.textContent = "👤 المستخدم: " + currentUser;
-    userTitle.style.display = 'block';
+    currentUser = userObj.name;
+    currentPassword = userObj.password;
+    showUserNameOnUI();
+  }
+}
+
+function showUserNameOnUI(){
+  // يدعم العربي والانجليزي ويضبط الاتجاه تلقائيا
+  userTitle.textContent = "👤 " + currentUser;
+  userTitle.style.display = 'block';
+  logoutBtn.style.display = 'inline-block';
+  // ضبط اتجاه الاسم تلقائياً
+  if (/^[\u0600-\u06FF\s]+$/.test(currentUser)) {
+    userTitle.style.direction = 'rtl';
+    userTitle.style.textAlign = 'right';
+  } else {
+    userTitle.style.direction = 'ltr';
+    userTitle.style.textAlign = 'left';
   }
 }
 saveUserModalBtn.onclick = saveUserName;
 cancelUserModalBtn.onclick = ()=>{ userModal.style.display='none'; };
 changeUserBtn.onclick = ()=> showUserModal(false);
+logoutBtn.onclick = ()=>{
+  // إزالة اسم المستخدم وكلمة المرور من التخزين المؤقت فقط
+  localStorage.removeItem("LINK_GUIDE_USER_V3");
+  currentUser = null;
+  currentPassword = null;
+  userTitle.style.display = 'none';
+  logoutBtn.style.display = 'none';
+  showUserModal(false);
+};
 userInput.addEventListener('keydown',e=>{ if(e.key==='Enter') saveUserName(); });
+passwordInput.addEventListener('keydown',e=>{ if(e.key==='Enter') saveUserName(); });
 
 checkUser();
 
-/* حالة الموقع (لكل مستخدم) */
+/* ------------- حالة الموقع (لكل مستخدم+كلمة سر) ------------- */
 const grid = document.getElementById('grid');
-function STORAGE_KEY(){ return 'LINK_GUIDE_USERDATA_' + (currentUser||'GENERAL'); }
+function STORAGE_KEY(){
+  return getUserStorageKey(currentUser||'', currentPassword||'');
+}
 let state = loadState();
 let editingKey = null;
 
@@ -360,7 +547,14 @@ function loadUserState(){
 }
 
 function saveState(){ localStorage.setItem(STORAGE_KEY(), JSON.stringify(state)); }
-function loadState(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY())) || getDefaultLinks(); }catch(e){ return getDefaultLinks(); } }
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY());
+    return raw ? JSON.parse(raw) : getDefaultLinks();
+  }catch(e){
+    return getDefaultLinks();
+  }
+}
 function getDefaultLinks(){
   return [
     { key:'youtube', label:'YouTube', url:'https://youtube.com', faceType:'icon', icon:'▶️' },
@@ -369,6 +563,7 @@ function getDefaultLinks(){
   ];
 }
 
+/* ------------------ Render ------------------- */
 function render(){
   grid.innerHTML = '';
   state.forEach(item=>{
@@ -391,7 +586,7 @@ function render(){
       } else {
         const span = document.createElement('div');
         span.textContent = item.icon || '🔘';
-        span.style.fontSize = '36px';
+        span.style.fontSize = '28px';
         face.appendChild(span);
       }
     }
